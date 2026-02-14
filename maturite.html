@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌶️ Diagnostic de Maturité Professionnelle</title>
+    <style>
+        :root {
+            --primary-color: #5d2e5d;
+            --secondary-color: #ff4d29;
+            --bg-color: #fdf5e6;
+            --text-color: #2c3e50;
+        }
+
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; padding: 20px; margin: 0; }
+        .container { max-width: 800px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
+        
+        .section { display: none; }
+        .section.active { display: block; animation: fadeIn 0.4s ease-in-out; }
+
+        h1 { color: var(--primary-color); text-align: center; font-size: 2rem; margin-bottom: 1.5rem; }
+        h2 { color: var(--primary-color); border-bottom: 2px solid var(--secondary-color); padding-bottom: 10px; }
+        
+        .highlight-red { color: var(--secondary-color); font-weight: bold; }
+        
+        .intro-box { border: 1px dashed #d1b3d1; background-color: #fffaf5; padding: 25px; border-radius: 10px; margin: 25px 0; }
+        
+        .btn { display: block; width: fit-content; margin: 2rem auto; padding: 1.2rem 3rem; background: var(--secondary-color); color: white; border: none; border-radius: 50px; font-weight: bold; cursor: pointer; text-decoration: none; font-size: 1.2rem; transition: 0.3s; text-align: center; }
+        .btn:hover { transform: scale(1.05); background-color: #e64424; }
+        
+        .option { border: 2px solid #f0f0f0; padding: 1.3rem; margin-bottom: 15px; border-radius: 12px; cursor: pointer; transition: 0.2s; background: #fff; font-size: 1.1rem; }
+        .option:hover { border-color: var(--secondary-color); background: #fff9f8; }
+
+        .footer-signature { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #eee; text-align: center; font-style: italic; color: var(--primary-color); }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="section-intro" class="section active">
+        <h1>🌶️ Diagnostic de Maturité Professionnelle</h1>
+        <p><strong>Vous êtes manager territorial ?</strong></p>
+        <p>Vous êtes au cœur des territoires. Entre élus, commerçants, habitants et stratégies locales. Vous pilotez, vous coordonnez, vous apaisez, vous relancez.</p>
+        <p>Vous êtes à la fois visionnaire et opérationnel. Mais parfois… À force de porter, d’arbitrer, de convaincre, on oublie de se demander : <span class="highlight-red">Ma posture actuelle me permet-elle vraiment de piloter ma stratégie avec la hauteur de vue nécessaire ?</span></p>
+        
+        <div class="intro-box">
+            <p>Je suis <strong>Albane Réal</strong>. Depuis plus de 20 ans, j’accompagne les collectivités et les managers de centre-ville à structurer, incarner et dynamiser leurs projets.</p>
+            <p>J’ai vu des trajectoires se redresser grâce à un simple temps de lucidité. <strong>Ce questionnaire est ce temps.</strong></p>
+        </div>
+
+        <p>🎯 <strong>En 12 questions, vous allez pouvoir :</strong></p>
+        <ul style="margin-bottom: 2rem;">
+            <li>Mesurer votre niveau de maturité stratégique</li>
+            <li>Identifier vos leviers d'influence auprès des élus</li>
+            <li>Clarifier votre capacité de pilotage transversal</li>
+        </ul>
+
+        <p style="text-align: center;">
+            👉 <em>Comptez environ 3 minutes. <strong>Répondez avec sincérité.</strong> Votre trajectoire mérite votre attention.</em>
+        </p>
+
+        <button onclick="startQuiz()" class="btn">Commencer l'évaluation</button>
+    </div>
+
+    <div id="section-quiz" class="section">
+        <div id="quiz-display"></div>
+    </div>
+
+    <div id="section-email" class="section">
+        <h2>Comment avoir le compte rendu d’une experte ?</h2>
+        <p>Déposez votre mail pour recevoir votre analyse de maturité et vos pistes d'action :</p>
+        
+        <input type="email" id="user-email" placeholder="votre-email@exemple.com" style="width:100%; padding:1rem; margin: 1.5rem 0; border:2px solid #ddd; border-radius:10px; font-size: 1rem;">
+
+        <div style="background-color: #f9f9f9; border: 1px solid #eee; border-radius: 10px; padding: 1.5rem; margin-bottom: 2rem; text-align: left;">
+            <p style="margin-top: 0; font-size: 0.95rem; font-weight: bold; color: var(--primary-color);">Règles RGPD : Protection de vos données</p>
+            <p style="font-size: 0.9rem; color: #555; margin-bottom: 1.2rem;">
+                Les informations recueillies sont destinées exclusivement à Albane Réal Conseil pour l'envoi de votre diagnostic. Elles sont conservées 12 mois. Droit d'accès et suppression : <a href="mailto:real.albaneconseil@gmail.com" style="color: var(--secondary-color); text-decoration: none;">real.albaneconseil@gmail.com</a>.
+            </p>
+            
+            <label style="display: flex; align-items: flex-start; cursor: pointer; gap: 12px; font-size: 0.9rem;">
+                <input type="checkbox" id="consent" style="margin-top: 3px; width: 18px; height: 18px; cursor: pointer;">
+                <span>J'accepte ces conditions et le traitement de mes données.</span>
+            </label>
+        </div>
+
+        <button onclick="validateAndShowResults()" class="btn">Voir mon analyse</button>
+    </div>
+
+    <div id="section-results" class="section">
+        <div id="result-text"></div>
+        <div class="footer-signature">
+            <p>Depuis plus de 20 ans, j’accompagne les managers territoriaux à clarifier leur posture et structurer leur évolution.</p>
+            <strong>— Albane Réal 🌶️</strong>
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. Quelle est votre approche du centre-ville ?", a: "Je privilégie une vision systémique et globale.", b: "Je me concentre sur la coordination d'actions de terrain.", c: "Je réponds principalement aux urgences locales." },
+        { q: "2. Comment définissez-vous votre posture face aux élus ?", a: "Comme un partenariat stratégique et de conseil.", b: "Comme une collaboration essentiellement technique.", c: "Comme une exécution rigoureuse de directives." },
+        { q: "3. En cas de crise, quelle est votre réaction première ?", a: "J'analyse d'abord les causes structurelles.", b: "Je lance une action de remplacement immédiate.", c: "Je reste en attente d'instructions précises." },
+        { q: "4. Comment gérez-vous le pilotage transversal ?", a: "Par l'influence et la mobilisation des acteurs.", b: "Par le suivi du planning et des indicateurs.", c: "Par une communication simple des informations." },
+        { q: "5. Maîtrise financière et juridique : quel est votre niveau ?", a: "Je réalise des montages de projets complexes.", b: "Je gère les budgets courants de la structure.", c: "Je m'appuie totalement sur les services supports." },
+        { q: "6. Comment mesurez-vous vos résultats ?", a: "Via des tableaux de bord prospectifs.", b: "Via les chiffres de fréquentation ou de vacance.", c: "Selon le ressenti global des acteurs locaux." },
+        { q: "7. Quel est votre rôle dans la fédération des partenaires ?", a: "Je suis un médiateur stratégique reconnu.", b: "J'anime des réunions régulières de suivi.", c: "J'éprouve parfois des difficultés à mobiliser." },
+        { q: "8. Innovation (Écolo/Digital) : quelle place dans vos projets ?", a: "C'est l'axe central de mon projet de mandat.", b: "C'est un module complémentaire à l'existant.", c: "C'est un sujet complexe souvent reporté." },
+        { q: "9. Comment effectuez-vous votre veille territoriale ?", a: "De manière quotidienne et anticipatrice.", b: "De manière ponctuelle (salons, webinaires).", c: "Je n'ai pas de temps dédié à cette tâche." },
+        { q: "10. Quel est votre style de communication habituel ?", a: "Je communique sur le sens, la vision et les enjeux.", b: "Je mise sur la transparence des travaux en cours.", c: "Je transmets une information purement factuelle." },
+        { q: "11. Comment percevez-vous la complexité administrative ?", a: "Je l'utilise comme un levier pour mes projets.", b: "Je la respecte scrupuleusement pour la sécurité.", c: "C'est une source de frustration et de lenteur." },
+        { q: "12. Quelle est votre posture en réunion ?", a: "J'apporte de la hauteur de vue et des perspectives.", b: "Je présente l'état d'avancement technique.", c: "Je suis principalement en prise de notes et écoute." }
+    ];
+
+    let currentIdx = 0;
+    let scores = { A: 0, B: 0, C: 0 };
+
+    window.showSection = function(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo(0, 0);
+    };
+
+    window.startQuiz = function() {
+        showSection('section-quiz');
+        renderQuestion();
+    };
+
+    window.handleChoice = function(letter) {
+        scores[letter]++;
+        currentIdx++;
+        if (currentIdx < questions.length) {
+            renderQuestion();
+        } else {
+            showSection('section-email');
+        }
+    };
+
+    function renderQuestion() {
+        const item = questions[currentIdx];
+        const display = document.getElementById('quiz-display');
+        display.innerHTML = `
+            <p style="text-align:right; font-size:0.8rem; color:#888;">Question ${currentIdx + 1} / 12</p>
+            <div style="font-size:1.3rem; font-weight:bold; color:var(--primary-color); margin-bottom:2rem;">${item.q}</div>
+            <div class="option" onclick="handleChoice('A')">${item.a}</div>
+            <div class="option" onclick="handleChoice('B')">${item.b}</div>
+            <div class="option" onclick="handleChoice('C')">${item.c}</div>
+        `;
+    }
+
+    window.validateAndShowResults = function() {
+        const email = document.getElementById('user-email').value;
+        const consent = document.getElementById('consent').checked;
+
+        if (!email || !email.includes('@')) {
+            alert("Veuillez saisir une adresse email valide.");
+            return;
+        }
+
+        if (!consent) {
+            alert("Vous devez accepter les conditions RGPD pour accéder à votre diagnostic.");
+            return;
+        }
+
+        calculateFinalResults();
+    };
+
+    function calculateFinalResults() {
+        let winner = (scores.A >= scores.B && scores.A >= scores.C) ? 'A' : (scores.B >= scores.C ? 'B' : 'C');
+        let html = "";
+
+        if (winner === 'A') {
+            html = `<h2 style="color:green">🟢 Profil Stratégique : Expert de la Vision</h2><div style="text-align:left; font-size:0.95rem;"><p><strong>Le constat : Une posture d'influence maîtrisée</strong><br>Votre diagnostic révèle une maturité élevée et un alignement solide. Vous ne subissez pas le territoire, vous le pilotez. Votre capacité à transformer les contraintes en leviers stratégiques témoigne d'une réelle aisance politique.</p><p><strong>Ce que cela signifie</strong><br>Vous occupez la place de "partenaire-conseil" auprès des élus. Votre autorité est calme et votre vision systémique. Vous avez dépassé le stade de l'exécution pour devenir un véritable moteur de transformation locale.</p><p><strong>Le risque identifié</strong><br>L'excellence peut mener à une zone de confort qui freine votre propre renouvellement. Le défi est de maintenir cette intensité sur le long terme sans basculer dans l'inertie.</p><p><strong>Perspective</strong><br>🎯 15 à 30 minutes pour challenger vos prochaines étapes et sécuriser votre impact stratégique.</p></div><a href="https://www.albanerealconseil.fr/contact" class="btn" style="background:green">👉 Anticiper la suite avec Albane</a>`;
+        } else if (winner === 'B') {
+            html = `<h2 style="color:#f39c12">🟡 Profil Opérationnel : Pilote de Terrain</h2><div style="text-align:left; font-size:0.95rem;"><p><strong>Le constat : Un pivot entre stratégie et action</strong><br>Vous assurez une coordination efficace, mais le centre de gravité de votre mission oscille vers la gestion quotidienne, limitant votre capacité d'anticipation stratégique.</p><p><strong>Ce que cela signifie</strong><br>Vous êtes le maillon fort de l'organisation, mais cette position est énergivore. À force de "faire", vous avez moins de temps pour "penser" le territoire. C'est un profil de transition qui demande un ajustement de posture.</p><p><strong>Le risque identifié</strong><br>Un essoufflement invisible et une perte d'influence réelle auprès des décideurs si vous restez indispensable sur des tâches à faible valeur ajoutée.</p><p><strong>Perspective</strong><br>🎯 15 à 30 minutes pour clarifier vos leviers d'ajustement et reprendre de la hauteur.</p></div><a href="https://www.albanerealconseil.fr/contact" class="btn" style="background:#f39c12">👉 Faire le point avec Albane</a>`;
+        } else {
+            html = `<h2 style="color:red">🔴 Profil : Gestionnaire du quotidien</h2><div style="text-align:left; font-size:0.95rem;"><p><strong>Le constat : Une posture absorbée par l'urgence</strong><br>« Vous êtes absorbé·e par l’urgence. » Votre diagnostic révèle une posture très mobilisée dans l’action immédiate. Vous répondez, vous arbitrez, vous gérez. Votre engagement est réel, mais votre énergie est captée par le flux des sollicitations.</p><p><strong>Ce que cela signifie</strong><br>Il ne s’agit pas d’un manque de compétence. Ce profil est celui des managers investis, mais lorsque l’urgence devient la norme, le rôle de conseil s’amenuise. C’est un signal de désalignement stratégique, pas un échec.</p><p><strong>Le risque</strong><br>Fatigue décisionnelle, perte de recul et frustration silencieuse. On ne peut pas transformer un territoire durablement en restant exclusivement en mode réaction.</p><p><strong>La bonne nouvelle</strong><br>Ce point de saturation peut devenir un point d’appui pour restaurer votre posture et reprendre la main sur votre temps. <br><br>🔒 <strong>Échange confidentiel</strong><br>🎯 15 à 30 minutes pour poser un diagnostic clair.</p></div><a href="https://www.albanerealconseil.fr/contact" class="btn" style="background:red">👉 Débloquer ma situation</a>`;
+        }
+        
+        document.getElementById('result-text').innerHTML = html;
+        showSection('section-results');
+    };
+</script>
+</body>
+</html>
